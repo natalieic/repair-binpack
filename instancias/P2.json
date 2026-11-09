@@ -1,0 +1,37 @@
+{
+  "nome": "P2",
+  "semente": 102,
+  "n": 20,
+  "duracoes": [
+    174,
+    328,
+    199,
+    94,
+    111,
+    191,
+    135,
+    219,
+    73,
+    321,
+    291,
+    84,
+    123,
+    111,
+    120,
+    202,
+    115,
+    101,
+    183,
+    239
+  ],
+  "duracao_bloco": 480,
+  "hora_extra_max": 120,
+  "custo_bloco": 480.0,
+  "custo_hora_extra": 1.5,
+  "geracao": {
+    "media_cirurgia": 120.0,
+    "cv_cirurgia": 0.5,
+    "tempo_limpeza": 30,
+    "duracao_minima": 20
+  }
+}
