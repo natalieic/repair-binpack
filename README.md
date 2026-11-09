@@ -1,4 +1,4 @@
-# Alocação de cirurgias em blocos de sala (SME0110)
+# Alocação de cirurgias em blocos de sala - Programação Matemática
 
 Modelo de Programação Inteira Mista para o Problema do Empacotamento Extensível, resolvido com o SCIP via PySCIPOpt.
 
