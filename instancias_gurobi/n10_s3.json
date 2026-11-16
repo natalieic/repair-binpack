@@ -1,0 +1,21 @@
+{
+  "nome": "n10_s3",
+  "semente": 3,
+  "n": 10,
+  "duracoes": [
+    204,
+    142,
+    141,
+    92,
+    90,
+    88,
+    84,
+    57,
+    56,
+    45
+  ],
+  "duracao_bloco": 480,
+  "hora_extra_max": 120,
+  "custo_bloco": 1600.0,
+  "custo_hora_extra": 5.0
+}
