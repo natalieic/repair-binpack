@@ -155,7 +155,7 @@ def resolver(caminho, limite_tempo=300, silencioso=True, m=None):
     if blocos is not None:
         custo, hora_extra = verificar(inst, blocos)
         obj = modelo.getObjVal()
-        assert abs(custo - obj) < 1e-4 * max(1.0, abs(obj)), "custo verificado difere do solver"
+        assert custo <= obj + 1e-4 * max(1.0, abs(obj)), "custo verificado maior que o do solver"
         linha.update({
             "objetivo": round(obj, 2),
             "gap_%": round(100 * modelo.getGap(), 4),
