@@ -1,2 +1,3 @@
 pyscipopt>=5.0
-numpy
+gurobipy
+matplotlib

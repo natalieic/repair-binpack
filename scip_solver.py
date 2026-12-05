@@ -1,39 +1,38 @@
 """
-Modelo de programação inteira mista para a alocação de cirurgias em blocos de
-sala (Problema do Empacotamento Extensível), resolvido com o SCIP via pyscipopt
+Modelo de programação inteira mista para o planejamento de equipes de manutenção
+de aeronaves (Problema do Empacotamento Extensível), resolvido com o SCIP via pyscipopt
 
 Modelo:
     min  sum_j c_f * y_j + sum_j c_o * o_j
-    s.a. sum_j x_ij = 1                      para toda cirurgia i
-         sum_i d_i x_ij <= T y_j + o_j       para todo bloco j
-         o_j <= O_max y_j                    para todo bloco j
+    s.a. sum_j x_ij = 1                      para toda ordem i   
+         sum_i d_i x_ij <= T y_j + o_j       para toda equipe j
+         o_j <= O_max y_j                    para toda equipe j
          x_ij <= y_j                         para todo i, j   (reforço da relaxação)
          y_j >= y_{j+1}                      para j < m       (quebra de simetria)
          x_ij = 0                            para j > i       (quebra de simetria)
          x_ij, y_j binárias; o_j >= 0
 
 Rodar:
-    python scip_solver.py                          # resolve todas as instâncias em ./instancias
-    python scip_solver.py instancias/P1.json -t 60 # uma instância, limite de 60 s
+    python scip_solver.py                                      # todas as instâncias em ./instancias_gurobi
+    python scip_solver.py instancias_gurobi/n10_s1.json -t 60  # uma instância, limite de 60 s
 """
 
 import argparse
 import csv
+import json
 import math
 import time
 from pathlib import Path
 
 from pyscipopt import Model, quicksum
 
-from instancias import carregar
-
 
 def limite_superior_blocos(duracoes, capacidade):
-    """Número de blocos usados por um first-fit decreasing sem hora extra
+    """Número de equipes usadas por um first-fit decreasing sem hora extra
 
     Solução viável com custo c_f * m_ffd. Qualquer solução com mais de
-    m_ffd blocos custa pelo menos c_f * (m_ffd + 1), então a solução ótima
-    nunca usa mais do que m_ffd blocos. Por isso podemos criar só m_ffd blocos
+    m_ffd equipes custa pelo menos c_f * (m_ffd + 1), então a solução ótima
+    nunca usa mais do que m_ffd equipes. Por isso podemos criar só m_ffd equipes
     no modelo em vez de n, sem perda de otimalidade.
     """
     livres = []
@@ -56,12 +55,12 @@ def construir_modelo(inst, m=None):
     n = len(d)
 
     if any(di > T + O_max for di in d):
-        raise ValueError("Cirurgia maior que um bloco estendido: instância inviável.")
+        raise ValueError("Ordem maior que T + O_max: instância inviável.")
     if m is None:
         m = limite_superior_blocos(d, T)
 
     I, J = range(n), range(m)
-    modelo = Model(f"cirurgias_{inst['nome']}")
+    modelo = Model(f"equipes_{inst['nome']}")
 
     # Variáveis. x_ij só existe para j <= i (quebra de simetria por índice).
     y = {j: modelo.addVar(vtype="B", name=f"y_{j}") for j in J}
@@ -69,29 +68,29 @@ def construir_modelo(inst, m=None):
     x = {(i, j): modelo.addVar(vtype="B", name=f"x_{i}_{j}")
          for i in I for j in J if j <= i}
 
-    # FUNÇAO OBJETIVO -> custo fixo dos blocos abertos + custo da hora extra
+    # FUNÇAO OBJETIVO -> custo fixo das equipes escaladas + custo da hora extra
     modelo.setObjective(quicksum(c_f * y[j] for j in J) +
                         quicksum(c_o * o[j] for j in J), "minimize")
 
     # RESTRIÇÕES
-    # (1) cada cirurgia é alocada a exatamente um bloco
+    # (1) cada ordem é alocada a exatamente uma equipe
     for i in I:
         modelo.addCons(quicksum(x[i, j] for j in J if j <= i) == 1, name=f"atrib_{i}")
 
-    # (2) Duração regular do bloco mais a hora extra (capacidade estendida)
+    # (2) Jornada regular da equipe mais a hora extra (capacidade estendida)
     for j in J:
         modelo.addCons(quicksum(d[i] * x[i, j] for i in I if j <= i)
                        <= T * y[j] + o[j], name=f"cap_{j}")
 
-    # (3) hora extra só em bloco aberto e limitada a O_max
+    # (3) hora extra só em equipe escalada e limitada a O_max
     for j in J:
         modelo.addCons(o[j] <= O_max * y[j], name=f"he_max_{j}")
 
-    # (4) cirurgia só em bloco aberto (desigualdade de reforço)
+    # (4) ordem só em equipe escalada (desigualdade de reforço)
     for (i, j), var in x.items():
         modelo.addCons(var <= y[j], name=f"abre_{i}_{j}")
 
-    # (5) blocos abertos em ordem
+    # (5) equipes escaladas em ordem
     for j in range(m - 1):
         modelo.addCons(y[j] >= y[j + 1], name=f"ordem_{j}")
 
@@ -99,7 +98,7 @@ def construir_modelo(inst, m=None):
 
 
 def extrair_solucao(modelo, inst, x, y, o, m):
-    """Lê a melhor solução encontrada como lista de blocos (índices de cirurgias)"""
+    """Lê a melhor solução encontrada como lista de equipes (índices das ordens)"""
     if modelo.getNSols() == 0:
         return None
     sol = modelo.getBestSol()
@@ -114,18 +113,18 @@ def verificar(inst, blocos):
     """Verifica viabilidade e custo recalculado, independente do solver"""
     d, T, O_max = inst["duracoes"], inst["duracao_bloco"], inst["hora_extra_max"]
     alocadas = sorted(i for b in blocos for i in b)
-    assert alocadas == list(range(len(d))), "cirurgia faltando ou repetida"
+    assert alocadas == list(range(len(d))), "ordem faltando ou repetida"
     hora_extra = 0
     for b in blocos:
         carga = sum(d[i] for i in b)
-        assert carga <= T + O_max, f"bloco excede T + O_max ({carga} min)"
+        assert carga <= T + O_max, f"equipe excede T + O_max ({carga} min)"
         hora_extra += max(0, carga - T)
     custo = len(blocos) * inst["custo_bloco"] + hora_extra * inst["custo_hora_extra"]
     return custo, hora_extra
 
 
 def resolver(caminho, limite_tempo=300, silencioso=True, m=None):
-    inst = carregar(caminho)
+    inst = json.loads(Path(caminho).read_text())
     modelo, x, y, o, m = construir_modelo(inst, m)
     modelo.setParam("limits/time", limite_tempo)
     if silencioso:
@@ -167,7 +166,7 @@ def resolver(caminho, limite_tempo=300, silencioso=True, m=None):
 
 def main():
     ap = argparse.ArgumentParser(description="Resolve as instâncias com o SCIP.")
-    ap.add_argument("instancias", nargs="*", help="arquivos JSON (padrão: instancias/*.json)")
+    ap.add_argument("instancias", nargs="*", help="arquivos JSON (padrão: instancias_gurobi/*.json)")
     ap.add_argument("-t", "--tempo", type=float, default=300, help="limite de tempo em segundos")
     ap.add_argument("-o", "--saida", default="resultados_scip.csv")
     ap.add_argument("--log", action="store_true", help="mostra o log do SCIP")
@@ -175,7 +174,7 @@ def main():
 
     ordem = {"P": 0, "M": 1, "G": 2}
     arquivos = args.instancias or sorted(
-        map(str, Path("instancias").glob("*.json")),
+        map(str, Path("instancias_gurobi").glob("*.json")),
         key=lambda p: (ordem.get(Path(p).stem[0], 9), Path(p).stem))
 
     linhas = []
