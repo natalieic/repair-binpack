@@ -1,0 +1,321 @@
+% ---------------------------------------------------------------
+% Referências (BibTeX). O bloco abaixo gera o arquivo referencias.bib
+% automaticamente na compilação, então o relatório funciona como um
+% único arquivo no Overleaf.
+% ---------------------------------------------------------------
+\begin{filecontents*}[overwrite]{referencias.bib}
+@article{delorme2016,
+  author  = {Delorme, Maxence and Iori, Manuel and Martello, Silvano},
+  title   = {Bin packing and cutting stock problems: {M}athematical models and exact algorithms},
+  journal = {European Journal of Operational Research},
+  volume  = {255},
+  number  = {1},
+  pages   = {1--20},
+  year    = {2016},
+  note    = {doi: 10.1016/j.ejor.2016.04.030}
+}
+
+@article{dellolmo1998,
+  author  = {Dell'Olmo, Paolo and Kellerer, Hans and Speranza, Maria Grazia and Tuza, Zsolt},
+  title   = {A 13/12 approximation algorithm for bin packing with extendable bins},
+  journal = {Information Processing Letters},
+  volume  = {65},
+  number  = {5},
+  pages   = {229--233},
+  year    = {1998},
+  note    = {doi: 10.1016/S0020-0190(97)00216-0}
+}
+
+@article{denton2010,
+  author  = {Denton, Brian T. and Miller, Andrew J. and Balasubramanian, Hari J. and Huschka, Todd R.},
+  title   = {Optimal allocation of surgery blocks to operating rooms under uncertainty},
+  journal = {Operations Research},
+  volume  = {58},
+  number  = {4},
+  pages   = {802--816},
+  year    = {2010},
+  note    = {doi: 10.1287/opre.1090.0791}
+}
+
+@techreport{vandenbergh2013,
+  author      = {Van den Bergh, Jorne and De Bruecker, Philippe and Beli{\"e}n, Jeroen and Peeters, Jonas},
+  title       = {Aircraft maintenance operations: {S}tate of the art},
+  institution = {FEB@HUBrussel},
+  type        = {Research Paper},
+  number      = {2013/09},
+  year        = {2013}
+}
+
+@article{belien2013,
+  author  = {Beli{\"e}n, Jeroen and Demeulemeester, Erik and De Bruecker, Philippe and Van den Bergh, Jorne and Cardoen, Brecht},
+  title   = {Integrated staffing and scheduling for an aircraft line maintenance problem},
+  journal = {Computers \& Operations Research},
+  volume  = {40},
+  number  = {4},
+  pages   = {1023--1033},
+  year    = {2013},
+  note    = {doi: 10.1016/j.cor.2012.11.011}
+}
+
+@article{witteman2021,
+  author  = {Witteman, Max and Deng, Qichen and Santos, Bruno F.},
+  title   = {A bin packing approach to solve the aircraft maintenance task allocation problem},
+  journal = {European Journal of Operational Research},
+  volume  = {294},
+  number  = {1},
+  pages   = {365--376},
+  year    = {2021},
+  note    = {doi: 10.1016/j.ejor.2021.01.027}
+}
+
+@misc{clt,
+  author       = {{Brasil}},
+  title        = {Decreto-Lei n{\textordmasculine} 5.452, de 1{\textordmasculine} de maio de 1943. {A}prova a {C}onsolida{\c{c}}{\~a}o das {L}eis do {T}rabalho},
+  howpublished = {Di{\'a}rio Oficial da Uni{\~a}o},
+  year         = {1943},
+  note         = {Art. 59}
+}
+
+@article{belien2012,
+  author  = {Beli{\"e}n, Jeroen and Cardoen, Brecht and Demeulemeester, Erik},
+  title   = {Improving workforce scheduling of aircraft line maintenance at {S}abena {T}echnics},
+  journal = {Interfaces},
+  volume  = {42},
+  number  = {4},
+  pages   = {352--364},
+  year    = {2012},
+  note    = {doi: 10.1287/inte.1110.0585}
+}
+
+@inproceedings{bazargan2003,
+  author    = {Bazargan-Lari, Massoud and Gupta, Payal and Young, Seth},
+  title     = {A simulation approach to manpower planning},
+  booktitle = {Proceedings of the 2003 Winter Simulation Conference},
+  editor    = {Chick, S. and S{\'a}nchez, P. J. and Ferrin, D. and Morrice, D. J.},
+  pages     = {1677--1685},
+  year      = {2003}
+}
+
+@article{yan2004,
+  author  = {Yan, Shangyao and Yang, Ta-Hui and Chen, Hsuan-Hung},
+  title   = {Airline short-term maintenance manpower supply planning},
+  journal = {Transportation Research Part A: Policy and Practice},
+  volume  = {38},
+  number  = {9--10},
+  pages   = {615--642},
+  year    = {2004}
+}
+\end{filecontents*}
+
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{4pt plus 1pt}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper, margin=1.5cm]{geometry}
+
+\usepackage{booktabs}
+% usado pelas tabelas geradas por graficos.tex
+\providecommand{\pgfutilensuremath}[1]{\ensuremath{#1}}
+
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Capa
+% ---------------------------------------------------------------
+\begin{titlepage}
+  \centering
+
+  % Descomente e ajuste o caminho para incluir o logo da USP/ICMC
+  % \includegraphics[width=0.35\textwidth]{logo-icmc.png}\par
+  % \vspace{1cm}
+
+  {\large \textbf{UNIVERSIDADE DE SÃO PAULO}\par}
+  {\large Instituto de Ciências Matemáticas e de Computação\par}
+  \vspace{0.5cm}
+  {\normalsize SME0110 -- Programação Matemática\par}
+
+  \vfill
+
+  {\LARGE \textbf{Planejamento de Equipes de Manutenção de Aeronaves:}\par}
+  \vspace{0.3cm}
+  {\Large Uma Aplicação do Problema do Empacotamento Extensível\par}
+
+  \vfill
+
+  {\normalsize Grupo 16\par}
+  \vspace{0.5cm}
+  {\normalsize
+    Caio Petroncini -- 15444622\par
+    Caroline Akimi Kurosaki Ueda -- 15445630\par
+    Felipe Camargo Cerri -- 15451119\par
+    Natalie Isernhagen Coelho -- 15481332\par
+    Nicolas de Sousa Maia -- 15481857\par
+  }
+  \vspace{1cm}
+  {\normalsize Prof. Marcos Mansano Furlan\par}
+
+  \vfill
+
+  {\normalsize São Carlos\par}
+  {\normalsize Dezembro de 2026\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------
+\section{Introdução}
+
+\subsection{Descrição do problema}
+
+Toda aeronave comercial precisa cumprir um programa de manutenção, e o planejamento dessas atividades afeta a segurança, a disponibilidade da frota e o custo operacional das companhias aéreas~\cite{vandenbergh2013}. Boa parte das tarefas mais frequentes é feita na manutenção de linha, que é diferente da manutenção pesada feita em hangar. Ela consiste em inspeções e serviços curtos feitos entre o pouso de uma aeronave e sua decolagem seguinte, e, nas aeronaves que passam a noite no aeroporto, esse trabalho se concentra no turno da noite~\cite{bazargan2003}. Como o trabalho exige técnicos qualificados~\cite{belien2012}, a mão de obra responde por cerca de 90\% do custo da manutenção de linha segundo Lam (1995), citado por Bazargan-Lari et al.~\cite{bazargan2003}, e por isso mesmo pequenas melhorias na escala das equipes podem gerar uma economia grande~\cite{belien2012}.
+
+O trabalho de cada noite é organizado em ordens de serviço (OS), e neste trabalho cada OS é um conjunto de tarefas de uma aeronave que deve ser executado por uma única equipe, com duração igual ao tempo que a equipe leva para concluí-lo. Essa duração vem da estimativa de homens-hora de cada tarefa, que é como a demanda é estimada na prática~\cite{bazargan2003,belien2012}. Por exemplo, uma OS de 6 homens-hora ocupa uma equipe de quatro técnicos por 90 minutos. Como o custo de uma equipe depende do turno e do seu tamanho, e não da quantidade de tarefas que ela executa~\cite{belien2012}, consideramos que escalar uma equipe tem um custo fixo. Também consideramos uma empresa brasileira, que segue a Consolidação das Leis do Trabalho (CLT), em que o tempo além da jornada regular é pago como hora extra, com adicional de no mínimo 50\% e limite de duas horas por dia~\cite{clt}. Como as aeronaves precisam ser liberadas antes da primeira decolagem do dia, não há uma equipe seguinte que possa assumir o trabalho, e cada equipe deve concluir as OS que recebeu, ainda que com hora extra. O planejamento consiste em decidir quantas equipes escalar e qual equipe executará cada OS, comparando o custo de escalar uma equipe a mais com o de aceitar hora extra nas equipes já escaladas.
+
+Essa decisão pode ser tratada como uma variação do Problema do Empacotamento, em que as OS são os itens, com tamanho igual à sua duração, e as equipes são as caixas, com capacidade igual à duração da jornada. Como a capacidade de cada caixa pode ser estendida, trata-se do Problema do Empacotamento Extensível (\emph{Extensible Bin Packing})~\cite{dellolmo1998}, ao qual este trabalho acrescenta o custo fixo de cada equipe, o custo da hora extra e um limite de hora extra por equipe. Assim, a principal decisão é escolher entre abrir mais uma caixa ou estender as caixas que já estão abertas.
+
+\subsection{Revisão da literatura}
+
+Delorme et al.~\cite{delorme2016} revisam as formulações de programação inteira do empacotamento unidimensional, entre elas a formulação de atribuição, em que variáveis binárias indicam em qual caixa cada item é colocado, que serve de base a este trabalho. Na versão extensível, o número de caixas é dado, cada caixa pode receber mais carga do que sua capacidade, e seu tamanho final é o maior valor entre a capacidade e a carga recebida. O objetivo é minimizar a soma desses tamanhos, e Dell'Olmo et al.~\cite{dellolmo1998} mostram que a regra LPT (\emph{Longest Processing Time}), que percorre os itens do maior para o menor e coloca cada um na caixa menos carregada, nunca ultrapassa 13/12 do valor ótimo nesse problema. O modelo deste trabalho difere desse problema porque o número de equipes é uma decisão, com custo fixo por equipe, e a hora extra tem custo próprio, estrutura que aparece em Denton et al.~\cite{denton2010} na alocação de cirurgias a salas de operação, em que cada sala aberta tem um custo fixo e o tempo que ultrapassa a sessão regular é pago como hora extra.
+
+Na manutenção aeronáutica, Van den Bergh et al.~\cite{vandenbergh2013} revisam os modelos de otimização da área, e Beliën et al.~\cite{belien2013} decidem ao mesmo tempo quantos técnicos são necessários e em quais turnos cada um trabalha em uma empresa de manutenção de linha. O trabalho mais próximo deste é o de Witteman et al.~\cite{witteman2021}, que distribuem as tarefas de manutenção de uma frota entre as paradas programadas das aeronaves, tratando cada parada como uma caixa com capacidade própria. Eles propõem uma heurística baseada na regra \emph{Worst-Fit Decreasing}, que coloca cada item, do maior para o menor, na caixa com mais espaço livre. Naquele trabalho a capacidade das paradas não pode ser estendida, enquanto neste a jornada de cada equipe pode ser estendida com hora extra.
+
+\subsection{Objetivos e organização do relatório}
+
+O objetivo deste trabalho é formular esse problema, resolvê-lo com um solver comercial (Gurobi) e um livre (SCIP) e comparar os resultados com os de um método heurístico. A Seção~2 apresenta o modelo, a Seção~3 os resultados dos solvers, a Seção~4 o método heurístico e a Seção~5 as conclusões.
+
+% ---------------------------------------------------------------
+\section{Modelagem Matemática}
+
+O modelo considera uma única noite, em que as OS devem ser distribuídas entre equipes idênticas. Supomos que as durações são conhecidas, que qualquer equipe pode executar qualquer OS e que a sequência das OS dentro da jornada não afeta o custo, já que as aeronaves ficam paradas durante todo o pernoite.
+
+\subsection{Conjuntos, parâmetros e variáveis}
+
+Os conjuntos são $I = \{1, \dots, n\}$, das OS, indexado por $i$, e $J = \{1, \dots, m\}$, das equipes disponíveis, indexado por $j$. Os parâmetros são a duração $d_i$ da OS $i$, em minutos, a jornada regular $T$, a hora extra máxima $O^{\max}$ por equipe, o custo fixo $c^f$ de escalar uma equipe e o custo $c^o$ de cada minuto de hora extra. Também supomos que $d_i \le T + O^{\max}$ para todo $i$, porque, caso contrário, a OS não cabe na jornada de nenhuma equipe e o problema é inviável. Como o modelo tem variáveis binárias e contínuas, ele é um problema de programação linear inteira mista. As variáveis de decisão são
+\begin{itemize}
+  \item $y_j \in \{0, 1\}$: vale 1 se a equipe $j$ é escalada;
+  \item $x_{ij} \in \{0, 1\}$: vale 1 se a OS $i$ é atribuída à equipe $j$;
+  \item $o_j \ge 0$: minutos de hora extra da equipe $j$.
+\end{itemize}
+
+Na formulação genérica do empacotamento, há $m = n$ caixas disponíveis, o que garante uma solução viável com um item por caixa. Aqui, $m$ é o número de equipes usadas pela heurística First-Fit Decreasing (FFD), que percorre as OS da mais longa para a mais curta e coloca cada uma na primeira equipe em que ela cabe, escalando uma nova equipe quando ela não cabe em nenhuma. Com capacidade $T$, a FFD gera uma solução sem hora extra que custa $c^f m$. Como qualquer solução com mais de $m$ equipes custa pelo menos $c^f(m+1)$, o ótimo nunca usa mais que $m$ equipes, e o modelo fica menor sem perder a solução ótima.
+
+\subsection{Função objetivo e restrições}
+\begin{align}
+  \min \quad & \sum_{j \in J} c^f y_j + \sum_{j \in J} c^o o_j \label{eq:objetivo}\\
+  \text{s.a.} \quad & \sum_{j \in J} x_{ij} = 1, && \forall i \in I \label{eq:atribuicao}\\
+  & \sum_{i \in I} d_i x_{ij} \le T y_j + o_j, && \forall j \in J \label{eq:capacidade}\\
+  & o_j \le O^{\max} y_j, && \forall j \in J \label{eq:horaextra}\\
+  & x_{ij} \le y_j, && \forall i \in I,\ j \in J \label{eq:reforco}\\
+  & y_j \ge y_{j+1}, && j = 1, \dots, m-1 \label{eq:ordem}\\
+  & x_{ij} = 0, && \forall i \in I,\ j \in J,\ j > i \label{eq:indice}\\
+  & x_{ij} \in \{0,1\},\ y_j \in \{0,1\},\ o_j \ge 0, && \forall i \in I,\ j \in J \label{eq:dominio}
+\end{align}
+
+A função objetivo~\eqref{eq:objetivo} soma o custo fixo das equipes escaladas e o custo da hora extra. É o equilíbrio entre essas parcelas que diferencia o problema do empacotamento clássico, já que escalar uma equipe a mais reduz a hora extra, mas tem custo fixo. A restrição~\eqref{eq:atribuicao} garante que cada OS seja executada por exatamente uma equipe, e a~\eqref{eq:capacidade} limita a carga de cada equipe à jornada regular mais a hora extra. Essa restrição só exige que $o_j$ seja pelo menos o excesso de carga sobre $T$, mas, como cada minuto de hora extra custa $c^o > 0$ e o objetivo é minimizar, no ótimo $o_j$ assume exatamente esse excesso, $\max\{0, \sum_i d_i x_{ij} - T\}$. A restrição~\eqref{eq:horaextra} impede hora extra em equipes não escaladas e a limita a $O^{\max}$.
+
+As restrições~\eqref{eq:reforco} a \eqref{eq:indice} não alteram o valor ótimo e servem para acelerar a resolução. A~\eqref{eq:reforco} já é garantida pelas outras restrições quando as variáveis são inteiras, mas fortalece a relaxação linear, em que as binárias podem ser fracionárias e que os solvers usam para obter limitantes inferiores. Sem ela, a relaxação poderia atribuir uma OS inteira a uma equipe escalada só em fração, pagando apenas parte do custo fixo. As~\eqref{eq:ordem} e \eqref{eq:indice} são para quebra de simetria, visto que as equipes são idênticas e a mesma alocação pode ser escrita de várias formas trocando os índices das equipes. A restrição, portanto, evita que o solver perca tempo com soluções equivalentes. Elas exigem que as equipes sejam escaladas na sequência dos índices e que a OS $i$ só seja atribuída a uma das $i$ primeiras equipes. Ambas são válidas porque qualquer solução pode ser renumerada para satisfazê-las, ordenando as equipes pelo menor índice de OS que cada uma recebe. Quando $O^{\max} = 0$, não há hora extra e o modelo se reduz à formulação clássica do empacotamento, da qual este é, portanto, uma generalização.
+
+% ---------------------------------------------------------------
+\section{Solução via Solvers de Otimização}
+
+% As tabelas e figuras vêm de graficos.tex, que lê os CSVs e gera
+% graficos.pdf, tabela_resultados.tex e tabela_heuristica.tex.
+% Se os CSVs mudarem, recompile graficos.tex e confira os números
+% citados no texto.
+
+\subsection{Implementação e instâncias}
+
+O modelo foi implementado em Python com o Gurobi 14.0.0, pela biblioteca gurobipy, e com o SCIP 10.0, pela biblioteca PySCIPOpt 6.2.1, usando a mesma formulação. Os testes foram feitos em um MacBook com chip Apple M3, de 8 núcleos e 16~GB de memória, com sistema Linux e limite de 120~s por instância, um tempo razoável para o uso diário, já que a escala da noite precisa ficar pronta pouco antes do turno. O código, as instâncias e os resultados estão disponíveis em \url{https://github.com/natalieic/repair-binpack}.
+
+Ao final de cada execução, o solver informa o custo $z_P$ da melhor solução encontrada e um limitante dual $z_D$, que vem da relaxação linear e da árvore de busca e garante que nenhuma solução custa menos que $z_D$. O ótimo está entre os dois, e o gap relativo $(z_P - z_D)/z_P$ indica quanto a solução encontrada pode estar acima do ótimo, sendo zero quando a otimalidade é provada. Para comparar os solvers nas mesmas condições, os dois usaram um núcleo e no máximo 4~GB de memória. Os demais parâmetros ficaram no padrão, de modo que o Gurobi declara uma solução ótima quando o gap fica abaixo de 0,01\%, e essa solução pode custar um pouco mais que o ótimo, enquanto o SCIP só para com gap zero. As soluções do SCIP são conferidas por uma rotina que recalcula, sem o solver, a carga, a hora extra e o custo de cada equipe. Essa rotina não foi incluída na implementação com o Gurobi, mas os custos encontrados por ele coincidem com os do SCIP ou da heurística da Seção~4, que também passa por ela, ou ficam acima do ótimo provado.
+
+As durações das OS foram sorteadas de uma distribuição lognormal, que só gera valores positivos e concentra a maioria das OS em durações curtas, com poucas OS longas. A média é de 90 minutos, dentro da faixa de uma a duas horas relatada para a manutenção feita entre voos~\cite{yan2004}, e o coeficiente de variação é 0,6. Os valores foram arredondados e limitados entre 15 minutos e $T + O^{\max}$, e as OS foram numeradas da mais longa para a mais curta, para que a restrição~\eqref{eq:indice} coloque as mais longas nas primeiras equipes. Usamos $T = 480$ min, $O^{\max} = 120$ min, $c^f = $ R\$~1.600, que corresponde a quatro técnicos a R\$~50 por hora durante 8 horas, e $c^o = $ R\$~5 por minuto, com o adicional de 50\%~\cite{clt}. Como os dois custos vêm do mesmo salário e do mesmo tamanho de equipe, uma equipe custa o mesmo que $c^f/c^o = T/1{,}5 = 320$ minutos de hora extra, qualquer que seja o salário ou o número de técnicos. Esses valores mudam a escala dos custos, mas não as soluções ótimas. Foram geradas 18 instâncias, com $n \in \{10, 20, 40, 80, 150, 300\}$ e sementes 1, 2 e 3, gravadas em JSON para que os dois solvers resolvam os mesmos dados. As instâncias menores se aproximam da carga de uma noite em uma base de manutenção, e as maiores servem para avaliar como os métodos se comportam quando o problema cresce.
+\subsection{Resultados}
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Resultados por instância. Custos em R\$, tempo em segundos e gap em \%. O status ``limite'' indica que o solver parou no limite de 120~s.}
+  \label{tab:resultados}
+  \input{tabela_resultados}
+\end{table}
+
+A Tabela~\ref{tab:resultados} traz os resultados. Nas instâncias que os dois solvers resolveram até o fim, o valor ótimo é o mesmo. Como as duas implementações foram escritas separadamente, esse resultado ajuda a confirmar que o modelo e o código estão corretos. Até $n = 40$, ambos provam a otimalidade em menos de um segundo. O Gurobi provou a otimalidade em todas as instâncias com até 150 OS, em no máximo 41~s, e em duas das três com $n = 300$, mas parou no limite de tempo na semente 1, com gap de 0,30\%. O SCIP atingiu o limite de tempo em uma instância com $n = 80$ e em todas com $n \ge 150$. Na instância com $n = 80$ e semente 3, por exemplo, o SCIP chegou a uma solução com apenas um minuto de hora extra além do ótimo, R\$~5 a mais, mas explorou cerca de 433 mil nós sem encontrar a solução ótima, enquanto o Gurobi a resolveu em cerca de um segundo.
+
+\subsection{Análise comparativa entre Gurobi e SCIP}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[page=2, width=0.6\textwidth]{graficos}
+  \caption{Desvio percentual da solução e do limitante dual do SCIP em relação ao limitante dual do Gurobi, em cada instância.}
+  \label{fig:desvios}
+\end{figure}
+
+Um gap grande pode vir de uma solução ruim ou de um limitante fraco. Para separar as duas causas, a Figura~\ref{fig:desvios} compara a solução e o limitante dual do SCIP com o limitante dual do Gurobi. Usamos o limitante, e não a solução do Gurobi, porque o Gurobi não provou a otimalidade em uma das instâncias. Na Seção~4, a heurística encontra soluções com custo igual a esse limitante nas 18 instâncias, o que mostra que ele coincide com o ótimo. O limitante do SCIP fica no máximo 0,1\% abaixo do ótimo, enquanto a solução chega a 2,4\% acima dele em $n = 300$, então quase todo o gap vem da solução. Nessas instâncias, o SCIP escalou o mesmo número de equipes da solução ótima, mas distribuiu mal as OS, gerando hora extra desnecessária.
+
+Nas soluções ótimas, a hora extra só aparece quando permite escalar uma equipe a menos e custa menos que essa equipe. Na instância com $n = 300$ e semente 1, os dois solvers erraram essa escolha de jeitos opostos. O Gurobi parou com uma equipe a mais e nenhuma hora extra, R\$~270 acima do ótimo, porque a equipe a mais custou R\$~1.600 e evitou só R\$~1.330 de hora extra. O SCIP, por sua vez, usou o número certo de equipes, mas com hora extra em excesso. Ou seja, neste problema os solvers chegam rápido a um limitante próximo do ótimo, e o difícil é encontrar a alocação ótima, o que motiva o método da Seção~4.
+
+% ---------------------------------------------------------------
+\section{Método de Solução Alternativo}
+
+\subsection{Escolha do método e referencial teórico}
+
+Como a dificuldade está em encontrar boas alocações, escolhemos uma heurística construtiva seguida de busca local, junto com um limitante inferior simples para medir a qualidade das soluções. A construção usa a regra LPT, que percorre as OS da mais longa para a mais curta e atribui cada uma à equipe menos carregada. Com equipes idênticas, essa regra é a mesma \emph{Worst-Fit Decreasing} usada por Witteman et al.~\cite{witteman2021}. Ela foi escolhida porque, no empacotamento extensível com número fixo de caixas, Dell'Olmo et al.~\cite{dellolmo1998} provam que o LPT nunca ultrapassa 13/12 da soma ótima dos tamanhos finais das caixas. Essa garantia não vale diretamente para o custo deste trabalho, em que o número de equipes é uma decisão e a hora extra tem custo próprio, mas indica que o LPT distribui bem a carga quando o número de equipes está fixado. Por isso, a heurística aplica o LPT a cada número possível de equipes e melhora cada alocação com uma busca local, já que o LPT costuma deixar hora extra que poderia ser eliminada.
+
+\subsection{Implementação}
+
+O limitante inferior parte de duas observações. Com $k$ equipes de cargas $L_j$, a jornada regular soma $kT$ minutos, então toda carga além disso é hora extra, ou seja, $\sum_j \max\{0, L_j - T\} \ge D - kT$, em que $D = \sum_i d_i$. Além disso, cada OS com $d_i > T$ gera sozinha pelo menos $d_i - T$ minutos de hora extra na equipe que a recebe. Seja $h(k)$ o maior valor entre zero, $D - kT$ e $\sum_{i:\, d_i > T} (d_i - T)$, que é um limite inferior para a hora extra total com $k$ equipes. Como cada equipe executa no máximo $T + O^{\max}$ minutos, são necessárias pelo menos $k_{\min} = \lceil D / (T + O^{\max}) \rceil$ equipes, e, pela Seção~2, nunca mais que $m$. Assim,
+\begin{equation}
+  LB = \min_{k_{\min} \le k \le m} \; c^f k + c^o h(k)
+  \label{eq:lb}
+\end{equation}
+é um limitante inferior para o custo ótimo, que pode ser calculado quase instantaneamente e sem usar um solver. Como nenhuma solução custa menos que $LB$, uma solução com custo $LB$ é ótima.
+
+Para cada $k$ de $k_{\min}$ a $m$, a heurística constrói uma alocação com o LPT e, se $c^f k + c^o h(k)$ ainda for menor que o custo da melhor solução conhecida, aplica a busca local. Caso contrário, descarta esse $k$, pois nenhuma alocação com $k$ equipes poderia melhorar a solução. Como o LPT não controla o limite de hora extra, a alocação inicial pode ter equipes com carga acima de $T + O^{\max}$, e por isso a busca local minimiza a hora extra total somada a uma penalidade de $D + 1$ por minuto de excesso, valor maior que qualquer hora extra possível, para que a busca sempre elimine esse excesso primeiro. A busca usa a estratégia de primeira melhora, que aplica o primeiro movimento que reduz esse valor, com duas vizinhanças, que são mover uma OS para outra equipe e trocar duas OS entre equipes. Ela só examina movimentos que tiram carga de equipes acima da jornada, já que os demais não reduzem a hora extra, e para quando não há movimento de melhora ou quando a hora extra chega a $h(k)$. Se ao fim da busca alguma equipe ainda passar de $T + O^{\max}$, esse $k$ é descartado, o que não ocorreu em nenhuma das instâncias testadas. A melhor solução é conferida pela mesma rotina de verificação usada com o SCIP.
+
+\subsection{Resultados e comparação com os solvers}
+
+A heurística foi executada nas 18 instâncias da Seção~3 e em 9 maiores, com $n \in \{500, 1000, 2000\}$, geradas da mesma forma. Nas maiores, os dois solvers foram executados nas mesmas condições da Seção~3, com um núcleo, 120~s e no máximo 4~GB de memória. Esse limite também garante que, se o modelo ficar grande demais, só aquela execução falhe, sem travar a máquina, que tem 16~GB. A Tabela~\ref{tab:heuristica} e a Figura~\ref{fig:heuristica} trazem os resultados, com o gap medido em relação ao melhor limitante conhecido, o maior entre $LB$ e os limitantes duais dos solvers, já que quanto maior o limitante, mais próximo ele está do ótimo e mais precisa é a medida.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Resultados da heurística. Custos em R\$, hora extra (HE) em minutos, tempo em segundos e gap em \% em relação ao melhor limitante. FFD e LPT são os custos da First-Fit Decreasing com $m$ equipes e do LPT sem busca local.}
+  \label{tab:heuristica}
+  \input{tabela_heuristica}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[page=4, width=0.9\textwidth]{graficos}
+  \caption{Gap em relação ao melhor limitante (a) e tempo de execução (b) em cada instância. O SCIP não tem pontos com $n \ge 1000$, em que esgotou o limite de memória.}
+  \label{fig:heuristica}
+\end{figure}
+
+Nas 18 instâncias da Seção~3, a heurística alcançou $LB$ em todas, o que prova que as soluções são ótimas e que o limitante do Gurobi usado na Figura~\ref{fig:desvios} coincide com o ótimo. Ela empatou com o Gurobi em 15 instâncias e foi mais barata nas três com $n = 300$, em no máximo 0,03~s. Isso não contradiz a Seção~3, pois na semente 1 o Gurobi parou no limite de tempo, e nas outras duas declarou a otimalidade com gap abaixo da sua tolerância de 0,01\%, com soluções poucos reais acima do ótimo. Nas 9 maiores, alcançou o limitante em 8, e na restante ficou R\$~20 acima dele (0,0034\%), em no máximo cerca de 10~s. Nessas instâncias, o Gurobi atingiu o limite de tempo em 8, com soluções entre 0,13\% e 0,84\% acima do limitante com $n \le 1000$ e cerca de 7\% acima com $n = 2000$, em que não passou do nó raiz. Na restante, com $n = 500$, declarou a otimalidade com uma solução R\$~10 acima do limitante. O SCIP ficou entre 3,3\% e 4,2\% acima do limitante com $n = 500$ e esgotou o limite de 4~GB com $n \ge 1000$, tamanho em que o modelo já tem centenas de milhares de variáveis $x_{ij}$, pois seu número cresce com o produto $n \cdot m$. A busca local é essencial, pois o LPT sozinho deixa entre 1,0\% e 1,6\% de gap a partir de $n = 150$.
+
+Nessas instâncias a heurística foi melhor que os solvers em qualidade e em tempo, mas isso depende da estrutura dos dados. Como cada equipe recebe em média cinco ou mais OS, a maioria curtas, as cargas podem ser equilibradas quase perfeitamente, e quase sempre existe uma alocação em que só sobra a hora extra que não dá para evitar, $D - kT$. Nesse caso o limitante coincide com o ótimo, e a heurística pode parar assim que o alcança. Com OS longas em relação à jornada, esse equilíbrio deixa de ser possível, o limitante passa a ficar abaixo do ótimo e a heurística perde esse critério de parada e a prova de otimalidade, caso que não foi testado. Os solvers, por outro lado, provam a otimalidade ou informam o gap e aceitam novas restrições, como habilitações das equipes ou janelas de tempo, sem mudar o método de solução, enquanto a heurística e o limitante precisariam ser refeitos. Para planejar uma noite, a heurística é a melhor opção, e os solvers servem para validar sua qualidade e tratar variantes do problema.
+
+% ---------------------------------------------------------------
+\section{Conclusão}
+
+O planejamento de equipes de manutenção noturna foi formulado como um Problema do Empacotamento Extensível com custo fixo, custo de hora extra e limite de hora extra por equipe. Os dois solvers chegaram aos mesmos ótimos, o Gurobi resolveu quase todas as instâncias com até 300 OS e o SCIP passou a parar no limite de tempo a partir de 80 OS, e nos dois a dificuldade estava em encontrar a alocação ótima, e não o limitante. A heurística LPT com busca local encontrou o ótimo das 18 instâncias em no máximo 0,03~s e alcançou o limitante em 8 das 9 instâncias com até 2000 OS.
+
+Para a gestão da manutenção, o modelo deixa clara a escolha entre escalar mais uma equipe e aceitar hora extra, e soluções que erram essa escolha custam centenas ou milhares de reais a mais por noite. Como a heurística responde em segundos, ela pode ser usada no dia a dia, por exemplo para refazer a escala quando surgem novas OS. Como trabalhos futuros, ficam durações incertas, como em Denton et al.~\cite{denton2010}, equipes com habilitações distintas, janelas de tempo por aeronave, instâncias com OS mais longas, formulações com relaxação linear mais forte, como as de fluxo em arcos revisadas por Delorme et al.~\cite{delorme2016}, que representam o preenchimento de cada caixa como um caminho em um grafo, e abordagens híbridas, em que a solução da heurística serve de ponto de partida para o solver.
+
+Um desafio grande do trabalho foi escolher a aplicação. Nosso tema inicial seria a alocação de voos em portões de aeroportos, mas este acabou se mostrando mais próximo de um problema de intervalos de tempo do que do empacotamento clássico. Cada voo ocupa um portão em um horário fixo, que não pode se sobrepor ao de outro voo no mesmo portão, então não existe uma capacidade a ser preenchida somando os tamanhos dos itens. Também aprendemos que detalhes de formulação, como a escolha de $m$ e a quebra de simetria, afetam o tamanho do modelo e o espaço de busca dos solvers, que comparar solvers exige atenção à configuração de cada um e que conferir as soluções com uma rotina independente evita conclusões erradas.
+% ---------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}

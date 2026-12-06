@@ -44,6 +44,7 @@ STATUS = {
     GRB.INFEASIBLE: "infactivel",
     GRB.INF_OR_UNBD: "infactivel ou ilimitado",
     GRB.INTERRUPTED: "interrompida",
+    GRB.MEM_LIMIT: "limite de memoria",
 }
 
 
@@ -82,14 +83,12 @@ def first_fit_decreasing(d, capacidade):
 # ---------------------------------------------------------------
 # Modelo
 # ---------------------------------------------------------------
-def resolver(d, time_limit=600, threads=0, verbose=False):
+def resolver(d, time_limit=600, threads=0, mem_gb=0, verbose=False):
     n = len(d)
-    if any(di > T for di in d):
-        # FFD sem hora extra so funciona se cada ordem cabe na jornada regular;
-        # caso contrario usa m = n.
-        m = n
-    else:
-        m = first_fit_decreasing(d, T)
+    # Uma ordem com d_i > T fica sozinha em uma equipe no FFD, e a hora extra
+    # dela e inevitavel em qualquer solucao, entao m continua valido (mesmo
+    # calculo de scip_solver.limite_superior_blocos).
+    m = first_fit_decreasing(d, T)
     I = range(n)
     J = range(m)
 
@@ -98,6 +97,8 @@ def resolver(d, time_limit=600, threads=0, verbose=False):
     modelo.Params.TimeLimit = time_limit
     if threads:
         modelo.Params.Threads = threads
+    if mem_gb:
+        modelo.Params.MemLimit = mem_gb   # em GB; para com status MEM_LIMIT
 
     # Variaveis. A restricao (7), x_ij = 0 para j > i, e aplicada nao criando
     # essas variaveis, o que equivale a fixa-las em zero.
@@ -165,6 +166,7 @@ def main():
     parser.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     parser.add_argument("--time-limit", type=float, default=600)
     parser.add_argument("--threads", type=int, default=0)
+    parser.add_argument("--mem-gb", type=float, default=0, help="limite de memoria (GB)")
     parser.add_argument("--saida", default="resultados_gurobi.csv")
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
@@ -176,7 +178,7 @@ def main():
     for n in args.n:
         for seed in args.seeds:
             d = gerar_instancia(n, seed)
-            r = resolver(d, args.time_limit, args.threads, args.verbose)
+            r = resolver(d, args.time_limit, args.threads, args.mem_gb, args.verbose)
             r["seed"] = seed
             linhas.append(r)
             print(f"n={n:4d} seed={seed}  m={r['m']:3d}  {r['status']:16s} "
