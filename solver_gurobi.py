@@ -84,12 +84,10 @@ def first_fit_decreasing(d, capacidade):
 # ---------------------------------------------------------------
 def resolver(d, time_limit=600, threads=0, verbose=False):
     n = len(d)
-    if any(di > T for di in d):
-        # FFD sem hora extra so funciona se cada ordem cabe na jornada regular;
-        # caso contrario usa m = n.
-        m = n
-    else:
-        m = first_fit_decreasing(d, T)
+    # Uma ordem com d_i > T fica sozinha em uma equipe no FFD, e a hora extra
+    # dela e inevitavel em qualquer solucao, entao m continua valido (mesmo
+    # calculo de scip_solver.limite_superior_blocos).
+    m = first_fit_decreasing(d, T)
     I = range(n)
     J = range(m)
 

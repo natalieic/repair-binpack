@@ -1,0 +1,330 @@
+% ---------------------------------------------------------------
+% Tabelas e figuras do relatório, geradas a partir dos CSVs.
+% Compile este arquivo localmente (pdflatex graficos.tex) sempre que
+% os CSVs mudarem. Ele grava graficos.pdf (uma figura por página),
+% tabela_resultados.tex e tabela_heuristica.tex, que o relatorio.tex
+% inclui. Assim o relatório não precisa processar os CSVs ao compilar.
+% ---------------------------------------------------------------
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xstring}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+% largura do texto do relatório (A4 com margens de 2,5 cm)
+\setlength{\textwidth}{16cm}
+
+\begin{document}
+
+\newcommand{\cf}{1600}          % custo fixo por equipe (R$)
+\newcommand{\co}{5}             % custo por minuto de hora extra (R$)
+\newcommand{\limiteTempo}{120}  % limite de tempo por instância (s)
+\newcommand{\numSementes}{3}    % sementes por valor de n (separação da tabela)
+\newcommand{\pisoTempo}{0.001}  % tempos nulos viram 10^-3 s no eixo log
+\newcommand{\pisoNos}{1}        % zero nós vira 1 no eixo log
+\newcommand{\desloc}{1.08}      % deslocamento horizontal dos pontos do SCIP
+
+\pgfkeys{/pgf/number format/.cd, use comma, 1000 sep={.}}
+
+
+% O cabeçalho tem a coluna gap_%, e o % comentaria o resto da linha
+% na leitura. Por isso o cabeçalho é pulado (header=false, skip first n=1)
+% e as colunas são renomeadas a partir do índice.
+\pgfplotstableread[col sep=comma, header=false, skip first n=1]{resultados_gurobi.csv}\tabG
+\pgfplotstableread[col sep=comma, header=false, skip first n=1]{resultados_scip_equiv.csv}\tabS
+
+% \renomeiacol{tabela}{índice}{nome}: copia a coluna de índice dado com um nome
+\newcommand{\renomeiacol}[3]{%
+  \pgfplotstablecreatecol[create col/assign/.code={%
+    \getthisrow{#2}\valorcol
+    \pgfkeyslet{/pgfplots/table/create col/next content}\valorcol}]{#3}{#1}}
+
+% \criacoluna{tabela}{nome}{expressão}: coluna calculada em ponto flutuante
+\newcommand{\criacoluna}[3]{%
+  \pgfplotstablecreatecol[create col/assign/.code={%
+    \begingroup
+      \pgfkeys{/pgf/fpu=true, /pgf/fpu/output format=fixed}%
+      \pgfmathparse{#3}%
+      \global\let\valorcalc\pgfmathresult
+    \endgroup
+    \pgfkeyslet{/pgfplots/table/create col/next content}\valorcalc}]{#2}{#1}}
+
+% Gurobi: n,seed,m,status,custo,equipes,hora_extra_total,bound,gap_%,tempo_s,nos
+\renomeiacol{\tabG}{0}{n}
+\renomeiacol{\tabG}{1}{seed}
+\renomeiacol{\tabG}{2}{m}
+\renomeiacol{\tabG}{3}{status}
+\renomeiacol{\tabG}{4}{custo}
+\renomeiacol{\tabG}{5}{equipes}
+\renomeiacol{\tabG}{6}{he}
+\renomeiacol{\tabG}{7}{bound}
+\renomeiacol{\tabG}{8}{gap}
+\renomeiacol{\tabG}{9}{tempo}
+\renomeiacol{\tabG}{10}{nos}
+
+% SCIP: instancia,n,blocos_no_modelo,status,objetivo,limitante_dual,gap_%,
+%       tempo_s,blocos_usados,hora_extra_min,nos,limite_inferior_blocos
+\renomeiacol{\tabS}{0}{instancia}
+\renomeiacol{\tabS}{1}{n}
+\renomeiacol{\tabS}{2}{m}
+\renomeiacol{\tabS}{3}{status}
+\renomeiacol{\tabS}{4}{custo}
+\renomeiacol{\tabS}{5}{bound}
+\renomeiacol{\tabS}{6}{gap}
+\renomeiacol{\tabS}{7}{tempo}
+\renomeiacol{\tabS}{8}{equipes}
+\renomeiacol{\tabS}{9}{he}
+\renomeiacol{\tabS}{10}{nos}
+
+% Semente do SCIP, extraída do nome da instância (n150_s2 -> 2)
+\pgfplotstablecreatecol[create col/assign/.code={%
+  \getthisrow{instancia}\instval
+  \StrBehind{\instval}{_s}[\semval]%
+  \pgfkeyslet{/pgfplots/table/create col/next content}\semval}]{seed}{\tabS}
+
+% Rótulo n/semente para o eixo da Figura 3
+\pgfplotstablecreatecol[create col/assign/.code={%
+  \getthisrow{n}\nval
+  \getthisrow{seed}\sval
+  \edef\rotval{\nval/\sval}%
+  \pgfkeyslet{/pgfplots/table/create col/next content}\rotval}]{rotulo}{\tabS}
+
+% Chave de junção 100 n + semente, independente da ordem das linhas
+\criacoluna{\tabG}{chave}{100*\thisrow{n}+\thisrow{seed}}
+\criacoluna{\tabS}{chave}{100*\thisrow{n}+\thisrow{seed}}
+\pgfplotstablesort[sort key=chave]{\tabGs}{\tabG}
+\pgfplotstablesort[sort key=chave]{\tabJ}{\tabS}
+
+% Junção: colunas do Gurobi copiadas para a tabela do SCIP com sufixo G.
+% Pré-requisito: os dois CSVs têm o mesmo conjunto de pares (n, semente).
+\pgfplotstablecreatecol[copy column from table={\tabGs}{custo}]{custoG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{bound}]{boundG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{equipes}]{equipesG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{he}]{heG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{tempo}]{tempoG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{nos}]{nosG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{gap}]{gapG}{\tabJ}
+\pgfplotstablecreatecol[copy column from table={\tabGs}{status}]{statusG}{\tabJ}
+
+% Colunas derivadas
+\criacoluna{\tabJ}{desvPrimal}{100*(\thisrow{custo}-\thisrow{boundG})/\thisrow{boundG}}
+\criacoluna{\tabJ}{desvDual}{100*(\thisrow{bound}-\thisrow{boundG})/\thisrow{boundG}}
+\criacoluna{\tabJ}{extraEquipes}{\cf*(\thisrow{equipes}-\thisrow{equipesG})}
+\criacoluna{\tabJ}{extraHE}{\co*(\thisrow{he}-\thisrow{heG})}
+
+% ---------------------------------------------------------------
+% Leitura dos resultados da heurística. O arquivo
+% resultados_heuristica.csv deve estar na mesma pasta deste .tex.
+% Mesma leitura da Seção 3: o cabeçalho tem colunas com %, então é
+% pulado e as colunas são renomeadas pelo índice.
+% ---------------------------------------------------------------
+\pgfplotstableread[col sep=comma, header=false, skip first n=1]{resultados_heuristica.csv}\tabH
+
+% \renomeiacolnum{tabela}{índice}{nome}: como \renomeiacol, mas célula vazia
+% vira nan (o Gurobi não tem tempo nas instâncias maiores e o SCIP não tem
+% tempo nas instâncias em que terminou com erro)
+\newcommand{\renomeiacolnum}[3]{%
+  \pgfplotstablecreatecol[create col/assign/.code={%
+    \getthisrow{#2}\valorcol
+    \ifx\valorcol\empty\def\valorcol{nan}\fi
+    \pgfkeyslet{/pgfplots/table/create col/next content}\valorcol}]{#3}{#1}}
+
+% instancia,conjunto,n,seed,m,k_min,LB,k_LB,LB_reforcado,custo_ffd,
+% custo_lpt,equipes_lpt,custo,equipes,hora_extra_total,...,tempo_s (19),
+% gurobi_tempo_s (23), scip_custo (25), scip_tempo_s (27),
+% melhor_dual (29), gap_heur_dual_% (30), gap_lpt_dual_% (31),
+% gap_ffd_dual_% (32), gap_scip_dual_% (34)
+\renomeiacol{\tabH}{2}{n}
+\renomeiacol{\tabH}{3}{seed}
+\renomeiacol{\tabH}{4}{m}
+\renomeiacol{\tabH}{9}{ffd}
+\renomeiacol{\tabH}{10}{lpt}
+\renomeiacol{\tabH}{12}{custo}
+\renomeiacol{\tabH}{13}{equipes}
+\renomeiacol{\tabH}{14}{he}
+\renomeiacol{\tabH}{19}{tempo}
+\renomeiacolnum{\tabH}{23}{tempoG}
+\renomeiacolnum{\tabH}{27}{tempoS}
+\renomeiacol{\tabH}{29}{limitante}
+\renomeiacol{\tabH}{30}{gapHeur}
+\renomeiacol{\tabH}{31}{gapLPT}
+\renomeiacol{\tabH}{32}{gapFFD}
+\renomeiacolnum{\tabH}{33}{gapGurobi}
+\renomeiacolnum{\tabH}{34}{gapSCIP}
+
+% Tempos com piso de 10^-3 s para o eixo log; células vazias continuam nan
+\criacoluna{\tabH}{tempop}{\thisrow{tempo} < \pisoTempo ? \pisoTempo : \thisrow{tempo}}
+\criacoluna{\tabH}{tempoGp}{\thisrow{tempoG} < \pisoTempo ? \pisoTempo : \thisrow{tempoG}}
+\criacoluna{\tabH}{tempoSp}{\thisrow{tempoS} < \pisoTempo ? \pisoTempo : \thisrow{tempoS}}
+
+% Tabelas (gravadas em arquivo, sem saída aqui)
+\setbox0=\hbox{%
+  \pgfplotstabletypeset[outfile=tabela_resultados.tex,
+    columns={n,seed,m,custoG,tempoG,gapG,nosG,statusG,custo,tempo,gap,nos,status},
+    every head row/.style={
+      before row={\toprule
+        & & & \multicolumn{5}{c}{Gurobi} & \multicolumn{5}{c}{SCIP} \\
+        \cmidrule(lr){4-8}\cmidrule(lr){9-13}},
+      after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+    every nth row={\numSementes}{before row=\midrule},
+    columns/n/.style={column name=$n$, int detect},
+    columns/seed/.style={column name=Sem., int detect},
+    columns/m/.style={column name=$m$, int detect},
+    columns/custoG/.style={column name=Custo, fixed, precision=0},
+    columns/custo/.style={column name=Custo, fixed, precision=0},
+    columns/tempoG/.style={column name=Tempo, fixed, precision=3},
+    columns/tempo/.style={column name=Tempo, fixed, precision=3},
+    columns/gapG/.style={column name=Gap, fixed, precision=4},
+    columns/gap/.style={column name=Gap, fixed, precision=4},
+    columns/nosG/.style={column name=Nós, fixed, precision=0},
+    columns/nos/.style={column name=Nós, fixed, precision=0},
+    columns/statusG/.style={column name=Status, string type,
+      string replace={otima}{\'otima},
+      string replace={optimal}{\'otima},
+      string replace={timelimit}{limite},
+      string replace={limite de tempo}{limite}},
+    columns/status/.style={column name=Status, string type,
+      string replace={otima}{\'otima},
+      string replace={optimal}{\'otima},
+      string replace={timelimit}{limite},
+      string replace={limite de tempo}{limite}},
+  ]{\tabJ}
+}
+\setbox0=\hbox{%
+  \pgfplotstabletypeset[outfile=tabela_heuristica.tex,
+    columns={n,seed,m,limitante,ffd,lpt,custo,equipes,he,gapHeur,tempo},
+    every head row/.style={
+      before row={\toprule
+        & & & & & & \multicolumn{5}{c}{LPT + busca local} \\
+        \cmidrule(lr){7-11}},
+      after row=\midrule},
+    every last row/.style={after row=\bottomrule},
+    every nth row={\numSementes}{before row=\midrule},
+    columns/n/.style={column name=$n$, int detect, 1000 sep={}},
+    columns/seed/.style={column name=Sem., int detect},
+    columns/m/.style={column name=$m$, int detect},
+    columns/limitante/.style={column name=Limitante, fixed, precision=0},
+    columns/ffd/.style={column name=FFD, fixed, precision=0},
+    columns/lpt/.style={column name=LPT, fixed, precision=0},
+    columns/custo/.style={column name=Custo, fixed, precision=0},
+    columns/equipes/.style={column name=Equipes, int detect},
+    columns/he/.style={column name=HE, int detect},
+    columns/gapHeur/.style={column name=Gap, fixed, precision=4},
+    columns/tempo/.style={column name=Tempo, fixed, fixed zerofill, precision=3},
+  ]{\tabH}
+}
+
+% Figuras: páginas 1 a 4 de graficos.pdf
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=2 by 1, horizontal sep=1.8cm},
+      width=0.48\textwidth, height=6cm,
+      xmode=log, ymode=log,
+      log ticks with fixed point,
+      xtick=data,
+      xlabel={$n$},
+      grid=major,
+      grid style={gray!20},
+    ]
+      \nextgroupplot[ylabel={Tempo (s)}, title={(a) Tempo de resolução},
+        legend pos=north west, legend cell align=left]
+      \addplot[only marks, mark=*, blue]
+        table[x=n, y expr={max(\thisrow{tempo},\pisoTempo)}]{\tabG};
+      \addplot[only marks, mark=square*, red]
+        table[x expr={\thisrow{n}*\desloc}, y expr={max(\thisrow{tempo},\pisoTempo)}]{\tabS};
+      \legend{Gurobi, SCIP}
+      \draw[dashed, gray] ({rel axis cs:0,0} |- {axis cs:10,\limiteTempo})
+        -- ({rel axis cs:1,0} |- {axis cs:10,\limiteTempo});
+
+      \nextgroupplot[ylabel={Nós explorados}, title={(b) Nós explorados}]
+      \addplot[only marks, mark=*, blue]
+        table[x=n, y expr={max(\thisrow{nos},\pisoNos)}]{\tabG};
+      \addplot[only marks, mark=square*, red]
+        table[x expr={\thisrow{n}*\desloc}, y expr={max(\thisrow{nos},\pisoNos)}]{\tabS};
+    \end{groupplot}
+  \end{tikzpicture}
+
+  \begin{tikzpicture}
+    \begin{axis}[
+      width=0.75\textwidth, height=6cm,
+      xmode=log, log ticks with fixed point, xtick=data,
+      xlabel={$n$},
+      ylabel={Desvio em relação ao limitante do Gurobi (\%)},
+      legend pos=north west, legend cell align=left,
+      grid=major, grid style={gray!20},
+    ]
+      \addplot[only marks, mark=*, red]
+        table[x=n, y=desvPrimal]{\tabJ};
+      \addplot[only marks, mark=triangle*, black]
+        table[x expr={\thisrow{n}*\desloc}, y=desvDual]{\tabJ};
+      \legend{Solução do SCIP, Limitante dual do SCIP}
+      \draw[gray] ({rel axis cs:0,0} |- {axis cs:10,0})
+        -- ({rel axis cs:1,0} |- {axis cs:10,0});
+    \end{axis}
+  \end{tikzpicture}
+
+  \begin{tikzpicture}
+    \begin{axis}[
+      ybar stacked, bar width=7pt,
+      width=\textwidth, height=6.5cm,
+      xtick=data,
+      xticklabels from table={\tabJ}{rotulo},
+      xticklabel style={rotate=90, font=\scriptsize},
+      xlabel={Instância ($n$/semente)},
+      ylabel={Custo a mais do SCIP (R\$)},
+      enlarge x limits=0.03,
+      legend pos=north west, legend cell align=left,
+      ymajorgrids, grid style={gray!20},
+    ]
+      \addplot[fill=gray!60, draw=gray] table[x expr=\coordindex, y=extraEquipes]{\tabJ};
+      \addplot[fill=red!60, draw=red] table[x expr=\coordindex, y=extraHE]{\tabJ};
+      \legend{Equipes, Hora extra}
+    \end{axis}
+  \end{tikzpicture}
+
+  \begin{tikzpicture}
+    \begin{groupplot}[
+      group style={group size=2 by 1, horizontal sep=1.8cm},
+      width=0.48\textwidth, height=6cm,
+      xmode=log, log ticks with fixed point,
+      xtick={10,20,40,80,150,300,500,1000,2000},
+      xticklabel style={rotate=90, font=\scriptsize, /pgf/number format/1000 sep={}},
+      xlabel={$n$},
+      grid=major, grid style={gray!20},
+      unbounded coords=discard,
+    ]
+      \nextgroupplot[ylabel={Gap em relação ao limitante (\%)},
+        title={(a) Qualidade da solução}, ymax=5.5,
+        legend pos=north west, legend cell align=left, legend style={font=\scriptsize}]
+      \addplot[only marks, mark=diamond*, blue]
+        table[x expr={\thisrow{n}/\desloc}, y=gapGurobi]{\tabH};
+      \addplot[only marks, mark=square*, red]
+        table[x=n, y=gapSCIP]{\tabH};
+      \addplot[only marks, mark=triangle*, orange]
+        table[x expr={\thisrow{n}*\desloc}, y=gapLPT]{\tabH};
+      \addplot[only marks, mark=*, teal]
+        table[x expr={\thisrow{n}*\desloc*\desloc}, y=gapHeur]{\tabH};
+      \legend{Gurobi, SCIP, Só LPT, LPT + busca local}
+
+      \nextgroupplot[ymode=log, ylabel={Tempo (s)}, title={(b) Tempo}, ymax=5000,
+        legend pos=north west, legend cell align=left, legend style={font=\scriptsize}]
+      \addplot[only marks, mark=*, blue]
+        table[x=n, y=tempoGp]{\tabH};
+      \addplot[only marks, mark=square*, red]
+        table[x expr={\thisrow{n}*\desloc}, y=tempoSp]{\tabH};
+      \addplot[only marks, mark=*, teal]
+        table[x expr={\thisrow{n}*\desloc*\desloc}, y=tempop]{\tabH};
+      \legend{Gurobi, SCIP, LPT + busca local}
+      \draw[dashed, gray] ({rel axis cs:0,0} |- {axis cs:10,\limiteTempo})
+        -- ({rel axis cs:1,0} |- {axis cs:10,\limiteTempo});
+    \end{groupplot}
+  \end{tikzpicture}
+
+\end{document}

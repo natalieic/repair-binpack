@@ -1,10 +1,10 @@
 instancia,n,blocos_no_modelo,status,objetivo,limitante_dual,gap_%,tempo_s,blocos_usados,hora_extra_min,nos,limite_inferior_blocos,erro,tempo_total_processo_s
-n500_s1,500,93,timelimit,153220.0,148980.0,2.846,120.01,92,1204,87,75,,120.7
-n500_s2,500,93,timelimit,154495.0,147896.67,4.4614,120.02,91,1779,2,74,,121.0
-n500_s3,500,93,timelimit,154455.0,148246.67,4.1878,120.01,93,1131,1,75,,121.2
-n1000_s1,,,falhou,,,,,,,,,MemoryError: SCIP: insufficient memory error!,46.4
-n1000_s2,,,falhou,,,,,,,,,MemoryError: SCIP: insufficient memory error!,45.1
-n1000_s3,,,falhou,,,,,,,,,MemoryError: SCIP: insufficient memory error!,44.9
-n2000_s1,2000,371,timelimit,,-1e+20,,120.08,,,0,296,,128.0
-n2000_s2,2000,372,timelimit,,-1e+20,,120.08,,,0,297,,128.5
-n2000_s3,2000,368,timelimit,,-1e+20,,120.11,,,0,294,,127.6
+n500_s1,500,93,timelimit,153960.0,148980.0,3.3427,120.04,93,1032,87,75,,120.9
+n500_s2,500,93,timelimit,154495.0,147896.67,4.4614,120.05,91,1779,38,74,,121.1
+n500_s3,500,93,timelimit,154455.0,148246.67,4.1878,120.06,93,1131,19,75,,121.0
+n1000_s1,,,falhou,,,,,,,,,[scip_general.c:412] ERROR: Error <-1> in function call,69.7
+n1000_s2,,,falhou,,,,,,,,,[scip_general.c:412] ERROR: Error <-1> in function call,63.4
+n1000_s3,,,falhou,,,,,,,,,[scip_general.c:412] ERROR: Error <-1> in function call,74.5
+n2000_s1,,,falhou,,,,,,,,,[scip_general.c:412] ERROR: Error <-1> in function call,17.6
+n2000_s2,,,falhou,,,,,,,,,[scip_general.c:412] ERROR: Error <-1> in function call,17.7
+n2000_s3,,,falhou,,,,,,,,,[scip_general.c:412] ERROR: Error <-1> in function call,17.4
