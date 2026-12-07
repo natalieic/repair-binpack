@@ -1,17 +1,21 @@
 """
 Testes da heuristica LPT + busca local.
 
-Uso:
-    python -m unittest test_heuristica -v
+Uso (na raiz do repositorio):
+    python -m unittest discover tests -v
 """
 
 import csv
-import glob
 import random
+import sys
 import unittest
+from pathlib import Path
 
-import heuristica as H
-from scip_solver import verificar
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+
+import heuristica as H  # noqa: E402
+from caminhos import INSTANCIAS_BASE, RESULTADOS  # noqa: E402
+from solver_scip_json import verificar  # noqa: E402
 
 
 def inst(d, T=10, O_max=3, c_f=10.0, c_o=1.0, nome="teste"):
@@ -97,7 +101,7 @@ class TestInstanciasPequenas(unittest.TestCase):
                 self.assertAlmostEqual(r["custo"], opt)
 
     def test_deterministica(self):
-        I = H.carregar_instancia("instancias_gurobi/n150_s2.json")
+        I = H.carregar_instancia(INSTANCIAS_BASE / "n150_s2.json")
         a, b = H.resolver(I), H.resolver(I)
         self.assertEqual(a["alocacao"], b["alocacao"])
         self.assertEqual(a["custo"], b["custo"])
@@ -106,11 +110,11 @@ class TestInstanciasPequenas(unittest.TestCase):
 class TestInstanciasDoProjeto(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        with open("resultados_gurobi.csv") as f:
+        with open(RESULTADOS / "gurobi.csv") as f:
             cls.gurobi = {(int(l["n"]), int(l["seed"])): l for l in csv.DictReader(f)}
 
     def test_18_instancias(self):
-        arquivos = sorted(glob.glob("instancias_gurobi/*.json"))
+        arquivos = sorted(INSTANCIAS_BASE.glob("*.json"))
         self.assertEqual(len(arquivos), 18)
         for arq in arquivos:
             I = H.carregar_instancia(arq)
@@ -126,8 +130,8 @@ class TestInstanciasDoProjeto(unittest.TestCase):
             self.assertLessEqual(r["LB_reforcado"], float(g["bound"]) + 1e-6, arq)
 
     def test_gerador_reproduz_instancias(self):
-        from solver_pyscipopt import gerar_instancia
-        for arq in glob.glob("instancias_gurobi/*.json"):
+        from solver_scip import gerar_instancia
+        for arq in INSTANCIAS_BASE.glob("*.json"):
             I = H.carregar_instancia(arq)
             self.assertEqual(gerar_instancia(I["n"], I["semente"]), I["duracoes"], arq)
 

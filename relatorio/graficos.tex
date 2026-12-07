@@ -1,9 +1,11 @@
 % ---------------------------------------------------------------
 % Tabelas e figuras do relatório, geradas a partir dos CSVs.
-% Compile este arquivo localmente (pdflatex graficos.tex) sempre que
-% os CSVs mudarem. Ele grava graficos.pdf (uma figura por página),
-% tabela_resultados.tex e tabela_heuristica.tex, que o relatorio.tex
-% inclui. Assim o relatório não precisa processar os CSVs ao compilar.
+% Compile este arquivo localmente, de dentro da pasta relatorio/
+% (cd relatorio && pdflatex graficos.tex), sempre que os CSVs mudarem.
+% Ele lê os CSVs de ../resultados/ e grava graficos.pdf (uma figura por
+% página), tabela_resultados.tex e tabela_heuristica.tex nesta pasta, que
+% o relatorio.tex inclui. Assim o relatório não precisa dos CSVs ao
+% compilar, e a pasta relatorio/ pode ir sozinha para o Overleaf.
 % ---------------------------------------------------------------
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage[T1]{fontenc}
@@ -36,8 +38,8 @@
 % O cabeçalho tem a coluna gap_%, e o % comentaria o resto da linha
 % na leitura. Por isso o cabeçalho é pulado (header=false, skip first n=1)
 % e as colunas são renomeadas a partir do índice.
-\pgfplotstableread[col sep=comma, header=false, skip first n=1]{resultados_gurobi.csv}\tabG
-\pgfplotstableread[col sep=comma, header=false, skip first n=1]{resultados_scip_equiv.csv}\tabS
+\pgfplotstableread[col sep=comma, header=false, skip first n=1]{../resultados/gurobi.csv}\tabG
+\pgfplotstableread[col sep=comma, header=false, skip first n=1]{../resultados/scip.csv}\tabS
 
 % \renomeiacol{tabela}{índice}{nome}: copia a coluna de índice dado com um nome
 \newcommand{\renomeiacol}[3]{%
@@ -119,12 +121,11 @@
 \criacoluna{\tabJ}{extraHE}{\co*(\thisrow{he}-\thisrow{heG})}
 
 % ---------------------------------------------------------------
-% Leitura dos resultados da heurística. O arquivo
-% resultados_heuristica.csv deve estar na mesma pasta deste .tex.
+% Leitura dos resultados da heurística (../resultados/heuristica.csv).
 % Mesma leitura da Seção 3: o cabeçalho tem colunas com %, então é
 % pulado e as colunas são renomeadas pelo índice.
 % ---------------------------------------------------------------
-\pgfplotstableread[col sep=comma, header=false, skip first n=1]{resultados_heuristica.csv}\tabH
+\pgfplotstableread[col sep=comma, header=false, skip first n=1]{../resultados/heuristica.csv}\tabH
 
 % \renomeiacolnum{tabela}{índice}{nome}: como \renomeiacol, mas célula vazia
 % vira nan (o Gurobi não tem tempo nas instâncias maiores e o SCIP não tem

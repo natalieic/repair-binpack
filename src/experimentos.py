@@ -1,32 +1,32 @@
 """
 Experimentos da heuristica LPT + busca local, em tres etapas:
 
-    python experimentos.py gerar       # instancias grandes -> instancias_grandes/*.json
-    python experimentos.py scip        # SCIP nas grandes   -> resultados_scip_grandes.csv
-    python experimentos.py heuristica  # heuristica em todas -> resultados_heuristica*.csv, figuras/
+    python src/experimentos.py gerar       # instancias grandes -> instancias/grandes/*.json
+    python src/experimentos.py scip        # SCIP nas grandes   -> resultados/scip_grandes.csv
+    python src/experimentos.py heuristica  # heuristica em todas -> resultados/heuristica*.csv, resultados/figuras/
 
 gerar
     n = 500, 1000, 2000 com sementes 1, 2, 3, usando o gerador e os parametros
-    de solver_pyscipopt.py (iguais aos de solver_gurobi.py; o teste confere que
-    ele reproduz os JSONs de instancias_gurobi/). Mesmo formato de JSON.
+    de solver_scip.py (iguais aos de solver_gurobi.py; o teste confere que
+    ele reproduz os JSONs de instancias/base/). Mesmo formato de JSON.
 
 scip
-    Roda `scip_solver.py <json> -t 120` (a mesma configuracao usada em
-    resultados_scip_equiv.csv), um processo por instancia, com limite de
+    Roda `solver_scip_json.py <json> -t 120` (a mesma configuracao usada em
+    resultados/scip.csv), um processo por instancia, com limite de
     memoria (RLIMIT_AS) para que um modelo grande demais falhe sozinho em vez
     de esgotar a memoria da maquina. Falhas tambem entram no CSV.
-    Gurobi (nao disponivel neste ambiente), mesma configuracao de resultados_gurobi.csv:
-        python solver_gurobi.py --n 500 1000 2000 --seeds 1 2 3 --time-limit 120 \\
-            --saida resultados_gurobi_grandes.csv
+    Gurobi (nao disponivel neste ambiente), mesma configuracao de resultados/gurobi.csv:
+        python src/solver_gurobi.py --n 500 1000 2000 --seeds 1 2 3 --time-limit 120 \\
+            --threads 1 --mem-gb 4 --saida resultados/gurobi_grandes.csv
 
 heuristica
-    Roda a heuristica nas 18 instancias de instancias_gurobi/ e nas de
-    instancias_grandes/ e junta os resultados ja salvos dos solvers:
-        resultados_gurobi.csv, resultados_scip_equiv.csv   (18 instancias)
-        resultados_scip_grandes.csv, resultados_gurobi_grandes.csv (grandes, se existirem)
-    Grava:
-        resultados_heuristica.csv        uma linha por instancia
-        resultados_heuristica_por_k.csv  o que aconteceu em cada k
+    Roda a heuristica nas 18 instancias de instancias/base/ e nas de
+    instancias/grandes/ e junta os resultados ja salvos dos solvers (em resultados/):
+        gurobi.csv, scip.csv                  (18 instancias)
+        gurobi_grandes.csv, scip_grandes.csv  (grandes, se existirem)
+    Grava em resultados/:
+        heuristica.csv        uma linha por instancia
+        heuristica_por_k.csv  o que aconteceu em cada k
         figuras/heuristica_gap.pdf, figuras/heuristica_tempo.pdf (precisa do matplotlib)
     O tempo da heuristica e o menor de --repeticoes execucoes (o resultado e
     deterministico; so o tempo varia).
@@ -46,8 +46,7 @@ from pathlib import Path
 from statistics import mean
 
 import heuristica as H
-
-PASTA_GRANDES = "instancias_grandes"
+from caminhos import FIGURAS, INSTANCIAS_BASE, INSTANCIAS_GRANDES, RESULTADOS
 
 
 def ordem(caminho):
@@ -93,14 +92,14 @@ def gap(valor, ref):
 # gerar
 # ---------------------------------------------------------------
 def gerar(args):
-    from solver_pyscipopt import C_F, C_O, O_MAX, T, gerar_instancia
-    Path(PASTA_GRANDES).mkdir(exist_ok=True)
+    from solver_scip import C_F, C_O, O_MAX, T, gerar_instancia
+    INSTANCIAS_GRANDES.mkdir(parents=True, exist_ok=True)
     for n in args.n:
         for seed in args.seeds:
             inst = {"nome": f"n{n}_s{seed}", "semente": seed, "n": n,
                     "duracoes": gerar_instancia(n, seed), "duracao_bloco": T,
                     "hora_extra_max": O_MAX, "custo_bloco": C_F, "custo_hora_extra": C_O}
-            caminho = Path(PASTA_GRANDES) / f"{inst['nome']}.json"
+            caminho = INSTANCIAS_GRANDES / f"{inst['nome']}.json"
             caminho.write_text(json.dumps(inst, indent=2, ensure_ascii=False))
             print(caminho)
 
@@ -114,10 +113,10 @@ def scip(args):
     linhas = []
     with tempfile.TemporaryDirectory() as tmp:
         saida = Path(tmp) / "r.csv"
-        for arq in args.instancias or instancias(PASTA_GRANDES):
+        for arq in args.instancias or instancias(INSTANCIAS_GRANDES):
             inicio = time.perf_counter()
             proc = subprocess.run(
-                [sys.executable, "scip_solver.py", arq, "-t", str(args.tempo), "-o", str(saida)],
+                [sys.executable, str(Path(__file__).with_name("solver_scip_json.py")), arq, "-t", str(args.tempo), "-o", str(saida)],
                 preexec_fn=lambda: resource.setrlimit(resource.RLIMIT_AS, (limite, limite)),
                 env=env, capture_output=True, text=True)
             if proc.returncode == 0 and saida.exists():
@@ -191,12 +190,12 @@ def linha_resultado(r, conjunto, gurobi, scip):
 
 def heuristica(args):
     fontes = [
-        ("atual", "instancias_gurobi",
-         ler_csv("resultados_gurobi.csv", lambda l: (int(l["n"]), int(l["seed"]))),
-         ler_csv("resultados_scip_equiv.csv", lambda l: l["instancia"])),
-        ("grande", PASTA_GRANDES,
-         ler_csv("resultados_gurobi_grandes.csv", lambda l: (int(l["n"]), int(l["seed"]))),
-         ler_csv("resultados_scip_grandes.csv", lambda l: l["instancia"])),
+        ("atual", INSTANCIAS_BASE,
+         ler_csv(RESULTADOS / "gurobi.csv", lambda l: (int(l["n"]), int(l["seed"]))),
+         ler_csv(RESULTADOS / "scip.csv", lambda l: l["instancia"])),
+        ("grande", INSTANCIAS_GRANDES,
+         ler_csv(RESULTADOS / "gurobi_grandes.csv", lambda l: (int(l["n"]), int(l["seed"]))),
+         ler_csv(RESULTADOS / "scip_grandes.csv", lambda l: l["instancia"])),
     ]
     linhas, por_k = [], []
     for conjunto, pasta, gurobi, scip in fontes:
@@ -205,8 +204,8 @@ def heuristica(args):
             por_k += [{"instancia": r["instancia"], **k} for k in r["por_k"]]
             linhas.append(linha_resultado(r, conjunto, gurobi.get((r["n"], r["seed"]), {}),
                                           scip.get(r["instancia"], {})))
-    gravar_csv("resultados_heuristica.csv", linhas)
-    gravar_csv("resultados_heuristica_por_k.csv", por_k)
+    gravar_csv(RESULTADOS / "heuristica.csv", linhas)
+    gravar_csv(RESULTADOS / "heuristica_por_k.csv", por_k)
     figuras(linhas)
     resumo(linhas)
 
@@ -234,7 +233,7 @@ CORES = ["#257de0", "#f47230", "#00b894"]   # azul, laranja, verde-agua (paleta 
 MARCADORES = ["o", "s", "^"]
 
 
-def figuras(linhas, pasta="figuras"):
+def figuras(linhas, pasta=FIGURAS):
     try:
         import matplotlib
         matplotlib.use("Agg")
@@ -242,7 +241,7 @@ def figuras(linhas, pasta="figuras"):
     except ImportError:
         print("matplotlib nao instalado: figuras puladas (conda install -n prog_mat matplotlib)")
         return
-    Path(pasta).mkdir(exist_ok=True)
+    Path(pasta).mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False,
                          "axes.spines.right": False, "axes.edgecolor": "#9c9c9c",
                          "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6})
@@ -301,16 +300,16 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="etapa", required=True)
 
-    p = sub.add_parser("gerar", help="gera instancias_grandes/*.json")
+    p = sub.add_parser("gerar", help="gera instancias/grandes/*.json")
     p.add_argument("--n", type=int, nargs="+", default=[500, 1000, 2000])
     p.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
     p.set_defaults(func=gerar)
 
     p = sub.add_parser("scip", help="roda o SCIP nas instancias grandes")
-    p.add_argument("instancias", nargs="*", help=f"padrao: {PASTA_GRANDES}/*.json")
+    p.add_argument("instancias", nargs="*", help="padrao: instancias/grandes/*.json")
     p.add_argument("-t", "--tempo", type=float, default=120)
     p.add_argument("--memoria-gb", type=float, default=4.0)
-    p.add_argument("-o", "--saida", default="resultados_scip_grandes.csv")
+    p.add_argument("-o", "--saida", default=str(RESULTADOS / "scip_grandes.csv"))
     p.set_defaults(func=scip)
 
     p = sub.add_parser("heuristica", help="roda a heuristica e grava CSVs e figuras")

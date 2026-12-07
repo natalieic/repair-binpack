@@ -13,8 +13,8 @@ Modelo:
          x_ij, y_j binárias; o_j >= 0
 
 Rodar:
-    python scip_solver.py                                      # todas as instâncias em ./instancias_gurobi
-    python scip_solver.py instancias_gurobi/n10_s1.json -t 60  # uma instância, limite de 60 s
+    python src/solver_scip_json.py                                       # todas as instâncias em instancias/base
+    python src/solver_scip_json.py instancias/base/n10_s1.json -t 60   # uma instância, limite de 60 s
 """
 
 import argparse
@@ -25,6 +25,8 @@ import time
 from pathlib import Path
 
 from pyscipopt import Model, quicksum
+
+from caminhos import INSTANCIAS_BASE, RESULTADOS
 
 
 def limite_superior_blocos(duracoes, capacidade):
@@ -166,15 +168,15 @@ def resolver(caminho, limite_tempo=300, silencioso=True, m=None):
 
 def main():
     ap = argparse.ArgumentParser(description="Resolve as instâncias com o SCIP.")
-    ap.add_argument("instancias", nargs="*", help="arquivos JSON (padrão: instancias_gurobi/*.json)")
+    ap.add_argument("instancias", nargs="*", help="arquivos JSON (padrão: instancias/base/*.json)")
     ap.add_argument("-t", "--tempo", type=float, default=300, help="limite de tempo em segundos")
-    ap.add_argument("-o", "--saida", default="resultados_scip.csv")
+    ap.add_argument("-o", "--saida", default=str(RESULTADOS / "scip.csv"))
     ap.add_argument("--log", action="store_true", help="mostra o log do SCIP")
     args = ap.parse_args()
 
     ordem = {"P": 0, "M": 1, "G": 2}
     arquivos = args.instancias or sorted(
-        map(str, Path("instancias_gurobi").glob("*.json")),
+        map(str, INSTANCIAS_BASE.glob("*.json")),
         key=lambda p: (ordem.get(Path(p).stem[0], 9), Path(p).stem))
 
     linhas = []

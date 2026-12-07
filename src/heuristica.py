@@ -15,13 +15,13 @@ Para cada numero de equipes k = k_min..m:
   3. parada antecipada quando a hora extra chega a max(0, D - kT, E), um
      limitante para a hora extra com k equipes (E = sum_i max(0, d_i - T)).
 Devolve o k de menor custo. Toda solucao final e conferida com verificar()
-de scip_solver.py.
+de solver_scip_json.py.
 
 T, O_max, c_f e c_o sao lidos do JSON da instancia.
 
 Uso:
-    python heuristica.py instancias_gurobi/n150_s1.json
-    python heuristica.py instancias_gurobi/*.json
+    python src/heuristica.py instancias/base/n150_s1.json
+    python src/heuristica.py instancias/base/*.json
 """
 
 import argparse
@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 
 # Reaproveita o FFD (define m) e o verificador independente do SCIP.
-from scip_solver import limite_superior_blocos, verificar
+from solver_scip_json import limite_superior_blocos, verificar
 
 
 def carregar_instancia(caminho):
@@ -250,7 +250,7 @@ def resolver(inst):
     if melhor is None:
         raise RuntimeError("nenhum k com solucao viavel")
 
-    # 3) Verificacao independente (scip_solver.verificar).
+    # 3) Verificacao independente (solver_scip_json.verificar).
     alocacao = [e for e in melhor["equipes"] if e]
     custo_ver, he_ver = verificar(inst, alocacao)
     assert abs(custo_ver - melhor["custo"]) < 1e-6, (custo_ver, melhor["custo"])
